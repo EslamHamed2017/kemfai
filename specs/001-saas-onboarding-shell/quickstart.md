@@ -280,9 +280,9 @@ No Stripe/card gateway is part of V1.
 6. Run the expiry sweep twice; state transition and `support_access.grant.expired` occur once.
 7. Confirm create/use/deny/revoke/expire events in the audit trail.
 
-## 4. Walkthrough-owned runtime proofs
+## 4. Walkthrough runtime proofs
 
-The following scripts are the canonical isolated proofs behind the walkthroughs. They create disposable, labelled resources and must never target live services:
+The following scripts are the canonical runtime proofs behind the walkthroughs. T041/T044 and T050 onward create disposable, exact-owned resources and must never target live services. T039 and T103 are the exceptions: they use the fixed development Compose DB/Redis/Keycloak/API stack, temporarily enable `module.accounts`, and restore its exact prior state on exit. Run T039/T103 only on a disposable development host, never beside a shared or live stack; they do not own or stop that Compose stack.
 
 | Walkthrough | Owned proof |
 |---|---|

@@ -85,18 +85,39 @@ function makeDatabaseName(suitePath, nonce = crypto.randomBytes(6).toString('hex
   return name;
 }
 
-function childJestArgs(extraArgs) {
+function childJestArgs(extraArgs, suites = [], cwd = process.cwd()) {
   const parsed = parseRunnerArgs(extraArgs).passthrough;
+  const selectedSuites = new Set(suites.map((suite) => path.resolve(cwd, suite)));
+  const valueOptions = new Set([
+    '--testNamePattern',
+    '-t',
+    '--maxWorkers',
+    '-w',
+    '--testTimeout',
+    '--seed',
+  ]);
   const result = [];
   let droppingRunTestsByPathValues = false;
+  let preservingOptionValue = false;
   for (const arg of parsed) {
+    if (preservingOptionValue) {
+      result.push(arg);
+      preservingOptionValue = false;
+      continue;
+    }
     if (arg === '--runTestsByPath') {
       droppingRunTestsByPathValues = true;
       continue;
     }
     if (arg.startsWith('--runTestsByPath=')) continue;
     if (droppingRunTestsByPathValues && !arg.startsWith('-')) continue;
-    if (arg.startsWith('-')) droppingRunTestsByPathValues = false;
+    if (arg.startsWith('-')) {
+      droppingRunTestsByPathValues = false;
+      result.push(arg);
+      preservingOptionValue = valueOptions.has(arg);
+      continue;
+    }
+    if (selectedSuites.has(path.resolve(cwd, arg))) continue;
     result.push(arg);
   }
   return result;
@@ -292,7 +313,7 @@ async function run(options = {}) {
   try {
     if (outputPath) fs.rmSync(outputPath, { force: true });
     const suites = (options.discover || discoverSuites)(runnerArgs.passthrough, cwd);
-  const suiteArgs = childJestArgs(runnerArgs.passthrough);
+  const suiteArgs = childJestArgs(runnerArgs.passthrough, suites, cwd);
   const admin = options.admin || new Client(adminConfig(options.env || process.env));
   const nonce = (options.nonce || crypto.randomBytes(6).toString('hex')).toLowerCase();
   const created = new Set();

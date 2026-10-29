@@ -254,6 +254,33 @@ class T097QuickstartTest(unittest.TestCase):
         self.assertIn('T109 creates exact-labelled PostgreSQL/Redis containers', self.text)
         self.assertIn('None of these fixture commands uses or requires stopping the fixed development Compose project', self.text)
 
+    def test_t039_t103_fixed_compose_flag_is_temporary_and_documented(self) -> None:
+        for name in ("test_t039_live_auth.sh", "test_t103_live_locale.sh"):
+            source = (REPO / "scripts" / name).read_text()
+            self.assertIn('prior_accounts_flag="$(docker exec kemfai-db', source, name)
+            self.assertIn("trap restore_accounts_flag EXIT", source, name)
+            self.assertIn("INSERT INTO feature_flag(feature_key, enabled, notes)", source, name)
+            self.assertIn("UPDATE feature_flag SET enabled=$prior_accounts_flag", source, name)
+            self.assertIn("DELETE FROM feature_flag WHERE feature_key='module.accounts'", source, name)
+        self.assertIn("T039 and T103 are the exceptions", self.text)
+        self.assertIn("restore its exact prior state on exit", self.text)
+        self.assertIn("they do not own or stop that Compose stack", self.text)
+        provisioning = (REPO / "scripts/test_t041_t044_owned_live.sh").read_text()
+        self.assertEqual(provisioning.count("psql -U odoo -d \"$control_db\" -Atqc 'SELECT 1'"), 2)
+        self.assertNotIn('pg_isready -U odoo -d "$control_db"', provisioning)
+        self.assertIn('"clientId":"kemfai-users"', provisioning)
+        self.assertIn('"serviceAccountsEnabled":true', provisioning)
+        self.assertIn('"realm-management":["manage-users","view-realm"]', provisioning)
+        self.assertIn('KEYCLOAK_USERS_CLIENT_ID=kemfai-users', provisioning)
+        self.assertIn('KEYCLOAK_USERS_CLIENT_SECRET="$kc_users_secret"', provisioning)
+        browser_fixture = (REPO / "scripts/test_t056_live_browser.sh").read_text()
+        self.assertEqual(browser_fixture.count('TOKEN="$(admin_token)"'), 2)
+        self.assertIn('could not refresh scratch Keycloak admin token', browser_fixture)
+        self.assertIn(
+            "npx playwright test --config tests/e2e-live/playwright.live.config.ts tests/e2e-live/t056-real-browser.live.spec.ts",
+            browser_fixture,
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

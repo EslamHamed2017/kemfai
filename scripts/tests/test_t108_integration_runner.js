@@ -210,6 +210,24 @@ test("child Jest args preserve two-token option values but remove multi-suite se
     ]),
     ["--testNamePattern", "/repo/backend/api/test/integration/a.integration-spec.ts"],
   );
+  assert.deepEqual(
+    runner.childJestArgs(
+      [
+        "--runInBand",
+        "test/integration/a.integration-spec.ts",
+        "test/integration/b.integration-spec.ts",
+        "--testNamePattern",
+        "/repo/backend/api/test/integration/a.integration-spec.ts",
+      ],
+      suites,
+      cwd,
+    ),
+    [
+      "--runInBand",
+      "--testNamePattern",
+      "/repo/backend/api/test/integration/a.integration-spec.ts",
+    ],
+  );
 });
 
 test("isolated suite JSON is aggregated with exact Jest counts and spec names", () => {

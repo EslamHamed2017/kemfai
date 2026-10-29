@@ -1104,7 +1104,7 @@ refusal after expiry, and confirm every action is audit-logged — independent o
     merged (Constitution Governance).
   - **Roles**: Primary: Claude · Backup: Gemini · Reviewer: Codex
 
-- [ ] T098 Run the full `quickstart.md` validation end-to-end (all 8 story walkthroughs, once EN/LTR and once
+- [x] T098 Run the full `quickstart.md` validation end-to-end (all 8 story walkthroughs, once EN/LTR and once
   AR/RTL) and record pass/fail results
   - **Dependencies**: T097, T108, T109, T110, T111, T112 (previously only T097, which let this task claim a
     fully green automated suite before the CI wiring and full-surface sweeps it depends on even existed — fixed
