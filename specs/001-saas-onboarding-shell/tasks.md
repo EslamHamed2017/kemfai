@@ -1091,7 +1091,7 @@ refusal after expiry, and confirm every action is audit-logged — independent o
     endpoints reject bursts beyond a documented rate limit with a localized 429.
   - **Roles**: Primary: GLM · Backup: Claude · Reviewer: Codex
 
-- [ ] T097 [P] Documentation: reconcile any implementation-time deviations discovered during build back into
+- [x] T097 [P] Documentation: reconcile any implementation-time deviations discovered during build back into
   `specs/001-saas-onboarding-shell/quickstart.md` and, if a locked baseline item is affected, flag it for Owner
   approval per `docs/GATE0_DECISIONS.md`
   - **Dependencies**: T001–T096, T099–T107 (post-implementation — the full set of Setup/Foundational/User-Story
