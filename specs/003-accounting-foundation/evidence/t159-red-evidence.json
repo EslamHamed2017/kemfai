@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "taskId": "T159",
+  "testPath": "backend/api/test/contract/story4-posting.contract-spec.ts",
+  "testContentSha256": "4d1830441deaddc3f73521c0068c9f98c2f03739de0da10437794da26d4c7418",
+  "workingDirectory": "backend/api",
+  "exactCommand": "npm test -- --config test/jest-contract.json --runInBand --runTestsByPath test/contract/story4-posting.contract-spec.ts",
+  "commissionedGraph": {
+    "path": "specs/003-accounting-foundation/posting-tasks.md",
+    "reviewHead": "c3baffc114e718b2706660f2fc3039a032ed8ebe",
+    "gitBlobOid": "30989cfa0ef4d47873c9356c3b0f2b4637cd7016",
+    "sha256": "1c06da77c37ff3425eba9344fc43c51329e481685a9df54b7b34c82d316c62f3"
+  },
+  "normativeAddendum": {
+    "path": "specs/003-accounting-foundation/posting-addendum.md",
+    "version": "1.1",
+    "gitBlobOid": "ac6fa99c96ac9a60d34fecd7d69b40bee7aff6dc",
+    "sha256": "ba9d9a464499eeb2ff9fc36fc3af04cb8bfe274087dc6b2bbcd7920810fe806c"
+  },
+  "semanticCoverage": [
+    "effective-operation-bearer-security",
+    "booted-runtime-unauthenticated-401",
+    "anchored-strong-etag-request-and-response",
+    "closed-exact-command-and-success-schemas",
+    "resolved-inherited-parameters",
+    "complete-openapi-and-runtime-route-exclusivity",
+    "exact-per-operation-statuses",
+    "localized-stable-closed-errors",
+    "public-uuid-only-and-no-native-leakage",
+    "scope-pagination-correlation-and-non-mutating-reads"
+    ,"exact-accept-language-localization-contract"
+    ,"exact-success-response-headers"
+    ,"openapi-3.0-compatible-unions-and-nullability"
+  ],
+  "result": {
+    "exitStatus": 1,
+    "testSuiteCount": 1,
+    "discoveredTestCount": 32,
+    "passedTestCount": 0,
+    "failedTestCount": 32,
+    "skippedTestCount": 0,
+    "runtimeErrorSuiteCount": 0,
+    "expectedFailureAssertions": {
+      "openApiSurface": { "expected": 7, "observed": 0 },
+      "runtimeSurface": { "expected": 7, "observed": 0 },
+      "unauthenticatedRouteContracts": { "expected401": 7, "observedMissingRoute": 7 }
+    },
+    "observedIntendedFailureReason": "The focused suite compiled and booted a real Nest AccountingModule application with the production BearerAuthGuard. The committed OpenAPI document and complete controller surface each exposed zero of the seven commissioned Story 4 operations. All 32 discovered assertions failed only because those exact OpenAPI/runtime routes are absent: the authoritative full-surface allowlists reported the seven omissions, semantic contract assertions reported exact missing paths, and seven real Node HTTP request/response objects dispatched through the booted Express adapter each proved registered=false and status=404 rather than the required registered=true and pre-handler 401. There were no skips, passes, configuration failures, syntax failures, boot/import failures, runtime-error suites, socket/listen failures, or unrelated failures."
+  }
+}
