@@ -1,6 +1,9 @@
 # KEMFAI dev environment - Odoo Community 18 + PostgreSQL 16
 # Dev only. Production runs on a separate VPS with per-tenant DBs.
 
+# Stable local Compose project identity for the consolidated staging deployment.
+name: docker
+
 services:
   kemfai-db:
     image: postgres:16
@@ -14,7 +17,7 @@ services:
       - ./init-control-db.sh:/docker-entrypoint-initdb.d/init-control-db.sh:ro
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U odoo -d postgres"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -42,6 +45,9 @@ services:
     container_name: kemfai-redis
     ports:
       - "127.0.0.1:6379:6379"
+    volumes:
+      # Adopt the existing persistent Redis volume during consolidation.
+      - kemfai-redis-data:/data
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -192,3 +198,6 @@ volumes:
   kemfai-db-data:
   kemfai-odoo-data:
   kemfai-minio-data:
+  kemfai-redis-data:
+    external: true
+    name: 6d3c2e8d54e409eb315acf0564da52f57975bfd72c3fe887a079a23fdeb2f7b6
